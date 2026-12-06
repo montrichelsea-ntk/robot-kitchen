@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ครัวหุ่นยนต์ — ทำตามให้ตรงตัวอักษร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EC;--fg:#1F2A44;--card:#FFFFFF;--line:#E4DAC6;--muted:#5B6479;--accent:#F2A33A;--onaccent:#1F2A44;--ok:#1F7A4D;--bad:#B3261E;--okbg:#E3F3EA;--badbg:#FBE6E4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A2B;--fg:#F3EEE2;--card:#1F2840;--line:#34415F;--muted:#A9B2C7;--accent:#F2A33A;--onaccent:#1F2A44;--ok:#6FD3A0;--bad:#FF8F86;--okbg:#17372A;--badbg:#45211F}}
+:root[data-theme="dark"]{--bg:#141A2B;--fg:#F3EEE2;--card:#1F2840;--line:#34415F;--muted:#A9B2C7;--accent:#F2A33A;--onaccent:#1F2A44;--ok:#6FD3A0;--bad:#FF8F86;--okbg:#17372A;--badbg:#45211F}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Sarabun','Noto Sans Thai','Tahoma',sans-serif;font-size:18px;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:30px;line-height:1.3;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:20px;margin:0 0 8px}
+textarea{width:100%;box-sizing:border-box;min-height:230px;font:inherit;font-size:17px;line-height:1.55;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 16px;cursor:pointer;min-height:44px}
+button.main{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.kitchen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.item b{display:block}
+.item span{color:var(--muted);font-size:16px}
+.item.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.bubble{border-radius:14px;padding:10px 14px;margin-bottom:12px;background:var(--bg);border:1px solid var(--line)}
+.bubble.bad{background:var(--badbg);border-color:var(--bad)}
+.bubble.ok{background:var(--okbg);border-color:var(--ok)}
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 14px;background:var(--bg)}
+ol.log{padding-left:0;list-style:none;margin:8px 0 0;max-height:260px;overflow:auto}
+ol.log li{padding:6px 10px;border-radius:10px;margin-bottom:6px;font-size:16px}
+ol.log li.ok{background:var(--okbg)}
+ol.log li.bad{background:var(--badbg)}
+.small{font-size:15px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+button.tab.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.block{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.block .no{font-weight:700;min-width:28px}
+.block .sp{flex:1}
+button.mini{min-height:40px;padding:2px 12px}
+select,input.num,input.wide{font:inherit;font-size:17px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+input.num{width:64px;text-align:center}
+input.wide{width:100%;box-sizing:border-box}
+label.f{display:block;margin:12px 0 4px;font-weight:600}
+table.rt{width:100%;border-collapse:collapse;font-size:16px}
+.rt th,.rt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+.rt td:first-child,.rt th:first-child{text-align:left}
+.rt input{width:22px;height:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>🤖 ครัวหุ่นยนต์</h1>
+<p class="lead">คุณคือหุ่นยนต์เชฟ พิมพ์ขั้นตอนจากโพสต์ของเพื่อนทีละบรรทัด แล้วกดรัน หุ่นยนต์ทำตามตรงตัวอักษรเท่านั้น ถ้าคำสั่งไม่ชัด หุ่นยนต์จะหยุดและนับเป็นการถามเพิ่ม</p>
+<div class="tabs" role="tablist">
+<button class="tab on" data-tab="robot">🤖 ทดสอบกับหุ่นยนต์</button>
+<button class="tab" data-tab="build">🧱 สร้างขั้นตอนด้วยบล็อก</button>
+<button class="tab" data-tab="refl">📝 บัตรสะท้อนคิด</button>
+</div>
+<section class="card" id="pBuild" hidden>
+<h2>สร้างขั้นตอนด้วยบล็อก (เติมคำ)</h2>
+<p class="small">ใช้เมื่อวาด Diagram ไม่ทัน: เติมช่องว่างในแต่ละบล็อก จัดลำดับด้วยปุ่ม ↑ ↓ แล้วส่งให้เพื่อนหรือหุ่นยนต์ทดสอบ ช่องที่ว่างจะแสดงเป็น ____ ซึ่งหุ่นยนต์จะหยุดเพราะไม่ชัด</p>
+<div class="btns">
+<button class="main" id="bTpl">เริ่มจากแม่แบบ (เรียงลำดับแล้ว เติมคำ)</button>
+<button id="bBlank">เริ่มใหม่ (บล็อกว่าง เรียงเอง)</button>
+</div>
+<div id="blocks" style="margin-top:12px"></div>
+<div class="btns"><select id="addSel" aria-label="เลือกชนิดบล็อก"></select><button id="bAdd">+ เพิ่มบล็อก</button></div>
+<div class="btns"><button class="main" id="bToRobot">ส่งไปทดสอบกับหุ่นยนต์</button><button id="bCopySteps">คัดลอกขั้นตอน (ไปโพสต์ใน Padlet)</button><span class="small" id="bMsg"></span></div>
+</section>
+<section class="card" id="pRefl" hidden>
+<h2>บัตรสะท้อนคิดและประเมินตนเอง</h2>
+<label class="f" for="rName">ชื่อคู่ / เลขที่ (ไม่บังคับ)</label>
+<input class="wide" id="rName" type="text">
+<label class="f" for="rQ1">1. ขั้นตอนวิธีที่ดีมีลักษณะอย่างไร (3 ข้อ)</label>
+<textarea id="rQ1" style="min-height:90px"></textarea>
+<label class="f" for="rQ2">2. วันนี้ฉันปรับปรุงงานตรงไหน เพราะอะไร</label>
+<textarea id="rQ2" style="min-height:90px"></textarea>
+<label class="f">3. ประเมินตนเอง</label>
+<table class="rt" id="rT"></table>
+<label class="f">4. เป้าหมายของคู่เราที่ตั้งไว้</label>
+<div><label><input type="radio" name="rG" value="ถึงเป้าหมาย"> ถึงเป้าหมาย</label> &nbsp; <label><input type="radio" name="rG" value="ยังไม่ถึงเป้าหมาย"> ยังไม่ถึงเป้าหมาย</label></div>
+<div class="btns"><button class="main" id="rMake">สร้างข้อความสรุป</button></div>
+<textarea id="rOut" readonly style="min-height:150px;margin-top:10px" aria-label="ข้อความสรุป" hidden></textarea>
+<div class="btns"><button id="rCopy" hidden>คัดลอกข้อความ (ไปโพสต์ใน Padlet)</button><span class="small" id="rMsg"></span></div>
+</section>
+<div id="pRobot">
+<div class="grid">
+<section class="card">
+<h2>คำสั่งจาก Diagram ของเพื่อน</h2>
+<textarea id="src" spellcheck="false" aria-label="คำสั่งทีละบรรทัด" placeholder="ตัวอย่าง: ตอกไข่ 2 ฟอง ลงชาม"></textarea>
+<div class="btns">
+<button class="main" id="bStep">▶ ทำทีละขั้น / ทำต่อ</button>
+<button id="bAll">⏩ รันทั้งหมด</button>
+<button id="bReset">↺ เริ่มใหม่</button>
+</div>
+<div class="btns">
+<button id="bVague">ตัวอย่างที่ไม่ชัด</button>
+<button id="bClear">ตัวอย่างที่ชัดเจน</button>
+</div>
+<p class="small">เมื่อหุ่นยนต์หยุด ให้ “ถามเพื่อน” แล้วแก้บรรทัดนั้นในกล่องนี้ ก่อนกดทำต่อ</p>
+</section>
+<section class="card">
+<div class="bubble" id="say">🤖 พร้อมทำงานแล้ว ยังไม่มีคำสั่ง</div>
+<div class="kitchen">
+<div class="item" id="kBowl"></div>
+<div class="item" id="kPan"></div>
+<div class="item" id="kStove"></div>
+<div class="item" id="kPlate"></div>
+</div>
+<div class="stat"><span class="pill" id="sAsk">ถามเพิ่ม 0 ครั้ง</span><span class="pill" id="sStep">ขั้นที่ 0</span></div>
+</section>
+</div>
+<section class="card" style="margin-top:16px">
+<h2>บันทึกการทำงาน</h2>
+<ol class="log" id="log"></ol>
+</section>
+<section class="card" style="margin-top:16px" id="sumCard" hidden>
+<h2>สรุปสำหรับโพสต์ความเห็นใน Padlet</h2>
+<textarea id="sum" readonly style="min-height:130px" aria-label="สรุปผลการทดสอบ"></textarea>
+<div class="btns"><button id="bCopy">คัดลอกข้อความ</button><span class="small" id="copyMsg"></span></div>
+</section>
+</div>
+</main>
+<script>
+var NUMW={'หนึ่ง':1,'สอง':2,'สาม':3,'สี่':4,'ห้า':5,'หก':6,'เจ็ด':7,'แปด':8,'เก้า':9,'สิบ':10,'ครึ่ง':0.5};
+var NUM='(\\d+(?:[.,]\\d+)?|[๐-๙]+|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ครึ่ง)';
+var VAGUE=['เล็กน้อย','สักพัก','สักครู่','ประมาณ','พอสุก','พอประมาณ','นิดหน่อย','ตามชอบ','พอเหมาะ','พอควร','หน่อย'];
+var EX_VAGUE='ใส่ไข่ลงไปเล็กน้อยแล้วทอด\nทอดสักพักจนพอสุก\nตักใส่จาน';
+var EX_CLEAR='ตอกไข่ 2 ฟอง ลงชาม\nใส่น้ำปลา 1 ช้อนชา ลงชาม\nตีไข่ในชามนาน 30 วินาที\nตั้งกระทะบนเตา\nเปิดเตาไฟกลาง\nใส่น้ำมัน 2 ช้อนโต๊ะ ลงกระทะ\nเทไข่จากชามลงกระทะ\nทอดนาน 2 นาที\nตักไข่เจียวใส่จาน\nปิดเตา';
+var st, idx, asks, issues, done;
+function $(id){return document.getElementById(id)}
+function toNum(s){if(NUMW[s]!==undefined)return NUMW[s];s=s.replace(/[๐-๙]/g,function(c){return String(c.charCodeAt(0)-0x0E50)});return parseFloat(s.replace(',','.'))}
+function qty(line,units){var m=line.match(new RegExp(NUM+'\\s*('+units+')'));return m?{n:toNum(m[1]),u:m[2]}:null}
+function fresh(){st={eggs:0,beaten:false,seasoned:false,oil:0,pan:false,stove:'ปิด',poured:false,fry:0,flipped:false,served:false,hot:false,oiled:false};idx=0;asks=0;issues=[];done=false}
+function fail(m){throw {halt:m}}
+var RULES=[
+[/ตอก/,function(l){var m=qty(l,'ฟอง');if(!m)fail('ไม่ระบุจำนวนไข่ (กี่ฟอง)');if(!/ชาม|ถ้วย/.test(l))fail('ไม่บอกว่าตอกไข่ลงที่ไหน');st.eggs+=m.n}],
+[/ตี/,function(l){if(st.eggs<=0)fail('ไม่มีไข่ในชามให้ตี');if(!qty(l,'วินาที|นาที|ครั้ง'))fail('ไม่มีเงื่อนไขหยุดตี (กี่วินาทีหรือกี่ครั้ง) หุ่นยนต์จะตีไม่หยุด');st.beaten=true}],
+[/น้ำปลา|เกลือ|ซอส|ซีอิ๊ว/,function(l){if(!qty(l,'ช้อนชา|ช้อนโต๊ะ|หยด'))fail('ไม่ระบุปริมาณเครื่องปรุง');st.seasoned=true}],
+[/น้ำมัน/,function(l){var m=qty(l,'ช้อนโต๊ะ|ช้อนชา|มิลลิลิตร');if(!m)fail('ไม่ระบุปริมาณน้ำมัน');if(!/กระทะ/.test(l))fail('ไม่บอกว่าใส่น้ำมันที่ไหน');st.oil+=m.n}],
+[/(ตั้ง|วาง)กระทะ/,function(l){if(!/เตา/.test(l))fail('ไม่บอกว่าวางกระทะที่ไหน');st.pan=true}],
+[/เปิดเตา|ตั้งไฟ|เปิดไฟ|ไฟ(อ่อน|กลาง|แรง)/,function(l){var v=l.match(/อ่อน|กลาง|แรง/);if(!v)fail('ไม่ระบุระดับไฟ');st.stove=v[0]}],
+[function(l){return /เท|ใส่ไข่ลงกระทะ/.test(l)&&/กระทะ/.test(l)&&/ไข่/.test(l)&&!/ตอก|น้ำมัน/.test(l)},function(l){if(st.eggs<=0)fail('ไม่มีไข่ในชามให้เท');st.poured=true;st.hot=st.pan&&st.stove!=='ปิด';st.oiled=st.oil>0}],
+[/ทอด/,function(l){if(!st.poured)fail('ยังไม่ได้เทไข่ลงกระทะ');var m=qty(l,'วินาที|นาที');if(!m)fail('ไม่ระบุเวลาทอด');var s=m.u==='นาที'?m.n*60:m.n;var f={'อ่อน':0.5,'กลาง':1,'แรง':2}[st.stove]||0;st.fry+=s*(st.pan?f:0)}],
+[/พลิก/,function(l){if(!st.poured)fail('ยังไม่มีไข่ในกระทะให้พลิก');st.flipped=true}],
+[/ตัก|ใส่จาน|ใส่ลงจาน/,function(l){if(!st.poured)fail('ยังไม่มีไข่ในกระทะให้ตัก');st.served=true}],
+[/(^|[^เ])ปิด(เตา|ไฟ)/,function(l){st.stove='ปิด'}]
+];
+function exec(l){
+  for(var i=0;i<VAGUE.length;i++){if(l.indexOf(VAGUE[i])>-1)fail('ไม่ชัดเจน: คำว่า “'+VAGUE[i]+'” หุ่นยนต์ไม่รู้ว่าเท่าไร')}
+  var hit=0;
+  RULES.forEach(function(r){var t=typeof r[0]==='function'?r[0](l):r[0].test(l);if(t){hit++;r[1](l)}});
+  if(!hit)fail('ไม่เข้าใจคำสั่งนี้');
+}
+function lines(){return $('src').value.split('\n').map(function(s){return s.trim().replace(/^\d+[.)]\s*/,'')}).filter(Boolean)}
+function addLog(cls,txt){var li=document.createElement('li');li.className=cls;li.textContent=txt;$('log').appendChild(li);$('log').scrollTop=1e6}
+function say(cls,txt){var b=$('say');b.className='bubble '+cls;b.textContent='🤖 '+txt}
+function result(){
+  var p=[];
+  if(!st.served)p.push('ไม่มีจุดสิ้นสุด: ยังไม่ได้ตักใส่จาน');
+  if(st.stove!=='ปิด')p.push('ลืมปิดเตา');
+  var dish='ไม่มีไข่เจียว';
+  if(st.poured){
+    if(!st.oiled)p.push('ไข่ติดกระทะ เพราะไม่มีน้ำมัน');
+    if(!st.hot)p.push('ไข่ไม่ถูกความร้อน');
+    if(!st.beaten)p.push('ยังไม่ได้ตีไข่ ได้ไข่ดาวมากกว่าไข่เจียว');
+    if(st.fry<90)dish='ไข่ยังไม่สุก';else if(st.fry>300)dish='ไข่ไหม้';else dish='ไข่สุกพอดี';
+    if(dish!=='ไข่สุกพอดี')p.push(dish);
+  }else p.push('ไม่ได้เทไข่ลงกระทะ');
+  return {ok:p.length===0,problems:p,dish:dish};
+}
+function finish(){
+  done=true;var r=result();
+  if(r.ok)say('ok','สำเร็จ ได้ไข่เจียวสุกพอดี และปิดเตาแล้ว');
+  else say('bad','จบคำสั่งแล้ว แต่ผลยังไม่สมบูรณ์: '+r.problems.join(', '));
+  var t='ผลการทดสอบ: '+(r.ok?'ทำตามสำเร็จ':'ทำตามไม่สำเร็จ ('+r.dish+')')+'\nจำนวนครั้งที่ต้องถามเพิ่ม: '+asks+' ครั้ง';
+  var all=issues.concat(r.ok?[]:r.problems);
+  if(all.length)t+='\nปัญหาที่พบ:\n- '+all.join('\n- ');
+  $('sum').value=t;$('sumCard').hidden=false;
+}
+function step(){
+  if(done)return false;
+  var L=lines();
+  if(idx>=L.length){if(L.length===0){say('bad','ยังไม่มีคำสั่ง ให้พิมพ์ขั้นตอนก่อน');return false}finish();render();return false}
+  var line=L[idx];
+  try{exec(line);addLog('ok','ขั้นที่ '+(idx+1)+' ✓ '+line);idx++;say('','ทำแล้ว: '+line);render();return true}
+  catch(e){
+    if(!e||!e.halt)throw e;
+    asks++;issues.push('ขั้นที่ '+(idx+1)+': '+e.halt);
+    addLog('bad','ขั้นที่ '+(idx+1)+' ✗ '+line+' — '+e.halt);
+    say('bad','หยุดที่ขั้นที่ '+(idx+1)+': '+e.halt+' (ถามเพื่อน แล้วแก้บรรทัดนี้ก่อนทำต่อ)');
+    render();return false;
+  }
+}
+function render(){
+  $('kBowl').innerHTML='<b>🥣 ชามไข่</b><span></span>';
+  $('kBowl').lastChild.textContent=st.poured?'เทลงกระทะแล้ว':st.eggs+' ฟอง'+(st.beaten?' · ตีแล้ว':' · ยังไม่ตี')+(st.seasoned?' · ปรุงรสแล้ว':'');
+  $('kPan').innerHTML='<b>🍳 กระทะ</b><span></span>';
+  $('kPan').lastChild.textContent=(st.pan?'อยู่บนเตา':'ยังไม่ได้วางบนเตา')+' · น้ำมัน '+st.oil+(st.poured?' · มีไข่ในกระทะ':'');
+  $('kStove').innerHTML='<b>🔥 เตา</b><span></span>';
+  $('kStove').lastChild.textContent=st.stove==='ปิด'?'ปิดอยู่':'ไฟ'+st.stove;
+  $('kPlate').innerHTML='<b>🍽️ จาน</b><span></span>';
+  $('kPlate').lastChild.textContent=st.served?'มีไข่เจียวแล้ว':'ว่าง';
+  $('kBowl').className='item'+(st.eggs>0&&!st.poured?' on':'');
+  $('kPan').className='item'+(st.poured?' on':'');
+  $('kStove').className='item'+(st.stove!=='ปิด'?' on':'');
+  $('kPlate').className='item'+(st.served?' on':'');
+  $('sAsk').textContent='ถามเพิ่ม '+asks+' ครั้ง';
+  $('sStep').textContent='ขั้นที่ '+idx;
+}
+function reset(){fresh();$('log').innerHTML='';$('sumCard').hidden=true;$('copyMsg').textContent='';say('','พร้อมทำงานแล้ว');render()}
+$('bStep').onclick=function(){step()};
+$('bAll').onclick=function(){var g=0;while(g++<60&&step()){}};
+$('bReset').onclick=reset;
+$('bVague').onclick=function(){$('src').value=EX_VAGUE;reset()};
+$('bClear').onclick=function(){$('src').value=EX_CLEAR;reset()};
+$('bCopy').onclick=function(){
+  var ta=$('sum');ta.select();
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){$('copyMsg').textContent='คัดลอกแล้ว'},function(){$('copyMsg').textContent='เลือกข้อความแล้วคัดลอกเอง'})}
+    else{$('copyMsg').textContent=document.execCommand('copy')?'คัดลอกแล้ว':'เลือกข้อความแล้วคัดลอกเอง'}
+  }catch(e){$('copyMsg').textContent='เลือกข้อความแล้วคัดลอกเอง'}
+};
+/* ---------- tabs ---------- */
+function showTab(n){
+  $('pRobot').hidden=n!=='robot';$('pBuild').hidden=n!=='build';$('pRefl').hidden=n!=='refl';
+  Array.prototype.forEach.call(document.querySelectorAll('button.tab'),function(b){b.className='tab'+(b.getAttribute('data-tab')===n?' on':'')});
+}
+Array.prototype.forEach.call(document.querySelectorAll('button.tab'),function(b){b.onclick=function(){showTab(b.getAttribute('data-tab'))}});
+function copyText(text,msg,ta){
+  function bad(){msg.textContent='เลือกข้อความแล้วคัดลอกเอง'}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg.textContent='คัดลอกแล้ว'},bad)}
+    else if(ta){ta.hidden=false;ta.select();msg.textContent=document.execCommand('copy')?'คัดลอกแล้ว':'เลือกข้อความแล้วคัดลอกเอง'}
+    else bad();
+  }catch(e){bad()}
+}
+/* ---------- block builder ---------- */
+var BN={crack:'ตอกไข่',season:'ปรุงรส',beat:'ตีไข่',pan:'ตั้งกระทะ',heat:'เปิดเตา',oil:'ใส่น้ำมัน',pour:'เทไข่ลงกระทะ',fry:'ทอด',flip:'พลิกไข่',serve:'ตักใส่จาน',off:'ปิดเตา'};
+var BD={
+ crack:['ตอกไข่ ',{k:'n'},' ฟอง ลงชาม'],
+ season:['ใส่ ',{k:'x',o:['น้ำปลา','เกลือ','ซีอิ๊ว']},' ',{k:'n'},' ',{k:'u',o:['ช้อนชา','ช้อนโต๊ะ']},' ลงชาม'],
+ beat:['ตีไข่ในชามนาน ',{k:'n'},' ',{k:'u',o:['วินาที','นาที']}],
+ pan:['ตั้งกระทะบนเตา'],
+ heat:['เปิดเตาไฟ',{k:'x',o:['อ่อน','กลาง','แรง']}],
+ oil:['ใส่น้ำมัน ',{k:'n'},' ',{k:'u',o:['ช้อนโต๊ะ','ช้อนชา']},' ลงกระทะ'],
+ pour:['เทไข่จากชามลงกระทะ'],
+ fry:['ทอดนาน ',{k:'n'},' ',{k:'u',o:['วินาที','นาที']}],
+ flip:['พลิกไข่'],
+ serve:['ตักไข่เจียวใส่จาน'],
+ off:['ปิดเตา']
+};
+var TPL=['crack','season','beat','pan','heat','oil','pour','fry','serve','off'];
+var BL=[];
+function lineOf(b){return BD[b.t].map(function(p){return typeof p==='string'?p:(b.v[p.k]||'____')}).join('')}
+function drawBlocks(){
+  var box=$('blocks');box.textContent='';
+  BL.forEach(function(b,i){
+    var d=document.createElement('div');d.className='block';
+    var no=document.createElement('span');no.className='no';no.textContent=(i+1)+'.';d.appendChild(no);
+    BD[b.t].forEach(function(p){
+      if(typeof p==='string'){var s=document.createElement('span');s.textContent=p.replace(/^ | $/g,'');d.appendChild(s);return}
+      var el;
+      if(p.o){
+        el=document.createElement('select');
+        var o0=document.createElement('option');o0.value='';o0.textContent='เลือก';el.appendChild(o0);
+        p.o.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;if(b.v[p.k]===x)o.selected=true;el.appendChild(o)});
+      }else{el=document.createElement('input');el.type='text';el.className='num';el.setAttribute('inputmode','decimal');el.value=b.v[p.k]||''}
+      el.setAttribute('aria-label','ช่องเติมคำ');
+      el.onchange=el.oninput=function(){b.v[p.k]=el.value.trim()};
+      d.appendChild(el);
+    });
+    var sp=document.createElement('span');sp.className='sp';d.appendChild(sp);
+    [['↑','ย้ายขึ้น',function(){if(i>0){var t=BL[i-1];BL[i-1]=BL[i];BL[i]=t;drawBlocks()}}],['↓','ย้ายลง',function(){if(i<BL.length-1){var t=BL[i+1];BL[i+1]=BL[i];BL[i]=t;drawBlocks()}}],['✕','ลบบล็อก',function(){BL.splice(i,1);drawBlocks()}]].forEach(function(a){
+      var bt=document.createElement('button');bt.className='mini';bt.textContent=a[0];bt.setAttribute('aria-label',a[1]);bt.onclick=a[2];d.appendChild(bt);
+    });
+    box.appendChild(d);
+  });
+}
+function newBlock(t){return {t:t,v:{}}}
+Object.keys(BN).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=BN[k];$('addSel').appendChild(o)});
+$('bTpl').onclick=function(){BL=TPL.map(newBlock);drawBlocks();$('bMsg').textContent=''};
+$('bBlank').onclick=function(){BL=[];drawBlocks();$('bMsg').textContent=''};
+$('bAdd').onclick=function(){BL.push(newBlock($('addSel').value));drawBlocks()};
+$('bToRobot').onclick=function(){
+  if(!BL.length){$('bMsg').textContent='ยังไม่มีบล็อก';return}
+  $('src').value=BL.map(lineOf).join('\n');showTab('robot');reset();
+};
+$('bCopySteps').onclick=function(){
+  if(!BL.length){$('bMsg').textContent='ยังไม่มีบล็อก';return}
+  var t=BL.map(function(b,i){return (i+1)+'. '+lineOf(b)}).join('\n');
+  var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+  copyText(t,$('bMsg'),ta);setTimeout(function(){document.body.removeChild(ta)},300);
+};
+BL=TPL.map(newBlock);drawBlocks();
+/* ---------- reflection ---------- */
+var RQ=['ฉันอธิบายลักษณะขั้นตอนวิธีที่ดีได้','ฉันเขียนขั้นตอนได้ชัดเจน เรียงลำดับถูกต้อง และมีจุดสิ้นสุด','ฉันปรับปรุงงานจากคำแนะนำของเพื่อนได้','ฉันตั้งใจและทำตามเป้าหมายที่ตั้งไว้'];
+var RL=['ทำได้ดี','พอใช้','ต้องพัฒนา'];
+(function(){
+  var t=$('rT'),h=document.createElement('tr'),th=document.createElement('th');th.textContent='ข้อความ';h.appendChild(th);
+  RL.forEach(function(x){var c=document.createElement('th');c.textContent=x;h.appendChild(c)});t.appendChild(h);
+  RQ.forEach(function(q,i){
+    var r=document.createElement('tr'),c=document.createElement('td');c.textContent=q;r.appendChild(c);
+    RL.forEach(function(x){var d=document.createElement('td'),inp=document.createElement('input');inp.type='radio';inp.name='r3_'+i;inp.value=x;inp.setAttribute('aria-label',q+' '+x);d.appendChild(inp);r.appendChild(d)});
+    t.appendChild(r);
+  });
+})();
+function radio(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'ยังไม่ได้เลือก'}
+$('rMake').onclick=function(){
+  var t='บัตรสะท้อนคิด'+($('rName').value.trim()?' ('+$('rName').value.trim()+')':'')+'\n1. ลักษณะขั้นตอนวิธีที่ดี: '+$('rQ1').value.trim()+'\n2. ปรับปรุงงานตรงไหน เพราะอะไร: '+$('rQ2').value.trim()+'\n3. ประเมินตนเอง:';
+  RQ.forEach(function(q,i){t+='\n- '+q+': '+radio('r3_'+i)});
+  t+='\n4. เป้าหมายของคู่: '+radio('rG');
+  $('rOut').value=t;$('rOut').hidden=false;$('rCopy').hidden=false;$('rMsg').textContent='';
+};
+$('rCopy').onclick=function(){copyText($('rOut').value,$('rMsg'),$('rOut'))};
+reset();
+</script>
+</body>
+</html>
